@@ -30,6 +30,7 @@ const TOURS = [
   // Gewerbe & Wohnen
   { id:"jW4ha2PrbZB", title:"DEVK Versicherung Völklingen, Christoph Horbach", cat:"gewerbe" },
   { id:"vq4xfBEHq3V", title:"DEVK Versicherungen, Torsten Schalber", cat:"gewerbe" },
+  { id:"5jb1FxBcghG", title:"Eppendorfer Altbaucharme: Dachgeschosswohnung mit Terrasse, 128 m²", cat:"gewerbe" },
   { id:"KNbB5EPAmre", title:"Wohnungseinheit Lessingstraße 7, Hamburg", cat:"gewerbe" },
 ];
 
