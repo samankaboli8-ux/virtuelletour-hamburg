@@ -43,7 +43,7 @@ h1,h2,h3{text-wrap:balance}
 :focus-visible{outline:3px solid var(--green2);outline-offset:2px;border-radius:4px}
 
 /* Sprunglink zum Inhalt – nur sichtbar, wenn er den Tastaturfokus hat */
-.skip{position:fixed;left:16px;top:16px;z-index:999;transform:translateY(-150%);
+.skip{position:fixed;left:16px;top:16px;z-index:1001;transform:translateY(-150%);
   background:var(--green);color:#fff;padding:12px 20px;border-radius:10px;
   font-weight:600;text-decoration:none;box-shadow:var(--shadow-md)}
 .skip:focus{transform:none;color:#fff}
@@ -593,8 +593,6 @@ html.lenis{scroll-behavior:auto}
   .mobile-cta .btn{flex:1;justify-content:center;padding:13px 16px}
   .mobile-cta__tel{flex:0 0 48px;height:48px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--green-dark);display:flex;align-items:center;justify-content:center}
   .mobile-cta__tel svg{width:22px;height:22px}
-  /* Platz fuer den fixierten Balken, sonst verdeckt er die letzte Footer-Zeile */
-  .has-mobile-cta .site-footer{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 }
 
 /* ---------- Medienkarten (Bild oben, Text unten; mobil als Zeile) ---------- */
