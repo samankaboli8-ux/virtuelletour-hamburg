@@ -2,36 +2,39 @@
    Touren-Portfolio + 4K-Galerie (Referenzen-Seite)
    Touren bearbeiten: { id:"MATTERPORT_ID", title:"Name", cat:"<key>" }
    ===================================================================== */
+/* Reihenfolge und Benennung wie im Menue unter Branchen */
 const CATEGORIES = [
-  { key:"event",   label:"Bars, Restaurants & Eventlocations" },
-  { key:"gastro",  label:"Gastronomie & Cafés" },
+  { key:"gastro",  label:"Gastronomie" },
+  { key:"event",   label:"Eventlocations & Hotels" },
+  { key:"immo",    label:"Immobilien & Wohnen" },
+  { key:"gewerbe", label:"Gewerbe & Showrooms" },
   { key:"sport",   label:"Freizeit & Entertainment" },
-  { key:"gewerbe", label:"Gewerbe & Wohnen" },
 ];
 
 const TOURS = [
-  // Bars, Restaurants & Eventlocations
+  // Eventlocations & Hotels
   { id:"2JgeWuujp21", title:"StrandPauli", cat:"event" },
   { id:"7CpYpsEXAhs", title:"Die MachBar Lübeck: Workshops, Tagungen & Teamevents", cat:"event" },
   { id:"1kCCq3heNPJ", title:"StrandPauli Winter", cat:"event" },
   { id:"zgWUkeHqJUr", title:"Tunici Team, Hotel & Eventlocation Hamburg", cat:"event" },
-  // Gastronomie & Cafés
+  // Gastronomie
   { id:"NsvWLbUKDEX", title:"Restaurant Caspari", cat:"gastro" },
   { id:"uDdPTJRfy2R", title:"Doro Ristorante, Italienisches Restaurant", cat:"gastro" },
   { id:"e43gx9VXfzg", title:"Tandoori Flame, Indisches Restaurant Winterhude", cat:"gastro" },
   { id:"C6A8Zt3dq5K", title:"New City Smash Burger Hamburg", cat:"gastro" },
   { id:"yQSGoSj83NT", title:"Restaurant Aspera", cat:"gastro" },
   { id:"d6EKByVzyrT", title:"Golden Bean Winterhude, Café in der Gertigstraße", cat:"gastro" },
-  // Sport & Freizeit
+  // Freizeit & Entertainment
   { id:"t4sME6NCR3Y", title:"WE ARE PADEL Berlin", cat:"sport" },
   { id:"MbKADxZgAGB", title:"Caprice Fitness Club", cat:"sport" },
   { id:"W76rohTnCso", title:"Flipperwelten Bad Schwartau", cat:"sport" },
   { id:"ot6rttoEU96", title:"Flipperhalle Berlin", cat:"sport" },
-  // Gewerbe & Wohnen
+  // Gewerbe & Showrooms
   { id:"jW4ha2PrbZB", title:"DEVK Versicherung Völklingen, Christoph Horbach", cat:"gewerbe" },
   { id:"vq4xfBEHq3V", title:"DEVK Versicherungen, Torsten Schalber", cat:"gewerbe" },
-  { id:"5jb1FxBcghG", title:"Eppendorfer Altbaucharme: Dachgeschosswohnung mit Terrasse, 128 m²", cat:"gewerbe" },
-  { id:"KNbB5EPAmre", title:"Wohnungseinheit Lessingstraße 7, Hamburg", cat:"gewerbe" },
+  // Immobilien & Wohnen
+  { id:"5jb1FxBcghG", title:"Eppendorfer Altbaucharme: Dachgeschosswohnung mit Terrasse, 128 m²", cat:"immo" },
+  { id:"KNbB5EPAmre", title:"Wohnungseinheit Lessingstraße 7, Hamburg", cat:"immo" },
 ];
 
 /* Vom Sortiermodus (sort-mode.js) gespeicherte Reihenfolge als Vorschau anwenden.
@@ -87,7 +90,8 @@ const ICON_CHEV  = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="cu
 function tourUrl(id){ return 'https://my.matterport.com/show/?m=' + id; }
 function thumbBase(id){ return 'images/tours/' + id; }
 
-const DEFAULT_OPEN = false;
+/* Alle Branchen stehen offen, zuklappen geht per Klick auf die Ueberschrift */
+const DEFAULT_OPEN = true;
 
 function makeCard(t){
   const card = document.createElement('div');

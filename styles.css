@@ -457,7 +457,13 @@ h1,h2,h3{text-wrap:balance}
 .hero-switch__btn:hover{border-color:var(--green2);transform:translateY(-2px)}
 .hero-switch__btn[aria-pressed="true"]{border-color:var(--green);box-shadow:0 0 0 3px var(--green-lt)}
 .hero-switch__btn[aria-pressed="true"] span{color:var(--green)}
+.hero-switch--5{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 @media(max-width:480px){.hero-switch{gap:6px}.hero-switch__btn{font-size:11px;padding:4px 3px 6px;gap:5px}}
+/* Fuenf Touren passen auf schmalen Displays nicht nebeneinander: waagerecht wischbar */
+@media(max-width:620px){
+  .hero-switch--5{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:36%;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding:2px 2px 6px;margin-left:-2px;margin-right:-2px}
+  .hero-switch--5 .hero-switch__btn{scroll-snap-align:start}
+}
 
 /* ---------- Tour-Karten Startseite ---------- */
 .tour-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:24px}
