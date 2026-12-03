@@ -15,7 +15,7 @@
     /* Während des Preloaders scrollt nichts */
     if (document.documentElement.classList.contains('has-intro')) {
       lenis.stop();
-      setTimeout(function () { lenis.start(); }, 1000);
+      setTimeout(function () { lenis.start(); }, 1600);
     }
   }
 
@@ -42,26 +42,92 @@
     });
   }
 
-  // Branchen-Dropdown: beim Verlassen erst nach kurzer Verzögerung schließen,
-  // damit der Mauszeiger in Ruhe nach unten ins Untermenü wandern kann
-  document.querySelectorAll('.nav__has-sub').forEach(function (item) {
-    var timer = null;
-    item.addEventListener('mouseenter', function () {
-      clearTimeout(timer);
-      item.classList.add('is-open');
+  /* ---- Branchen als Mega-Panel in der Leiste (ab 1001 px) ----
+     Klick öffnet, beim Verlassen schließt es erst nach kurzer Verzögerung,
+     damit der Mauszeiger in Ruhe hineinwandern kann. */
+  var header = document.getElementById('siteHeader');
+  var navbar = document.getElementById('navbar');
+  var megaToggle = document.getElementById('megaToggle');
+  var megaPanel = document.getElementById('megaPanel');
+
+  function isDesktopNav() { return window.matchMedia('(min-width:1001px)').matches; }
+
+  if (navbar && megaToggle && megaPanel) {
+    var megaTimer = null;
+
+    var setMega = function (open) {
+      navbar.classList.toggle('is-mega', open);
+      megaToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+
+    megaToggle.addEventListener('click', function () {
+      if (isDesktopNav()) setMega(!navbar.classList.contains('is-mega'));
     });
-    item.addEventListener('mouseleave', function () {
-      clearTimeout(timer);
-      timer = setTimeout(function () { item.classList.remove('is-open'); }, 350);
+    navbar.addEventListener('pointerleave', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(megaTimer);
+      megaTimer = setTimeout(function () { setMega(false); }, 260);
     });
-  });
+    navbar.addEventListener('pointerenter', function () { clearTimeout(megaTimer); });
+    document.addEventListener('click', function (e) {
+      if (!navbar.contains(e.target)) setMega(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && navbar.classList.contains('is-mega')) { setMega(false); megaToggle.focus(); }
+    });
+    megaPanel.addEventListener('focusout', function (e) {
+      if (!navbar.contains(e.relatedTarget)) setMega(false);
+    });
+    megaPanel.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { setMega(false); });
+    });
+  }
+
+  /* ---- Kopfleiste: Glas wird dichter, sobald gescrollt wird; beim Abwärtsscrollen
+     fährt sie weg, beim Aufwärtsscrollen kommt sie zurück. Sie bleibt stehen,
+     solange ein Menü offen ist oder der Tastaturfokus in ihr liegt, und sie ist
+     in den obersten 140 px immer sichtbar. ---- */
+  if (header) {
+    var lastY = Math.max(0, window.pageYOffset);
+    var headTick = false;
+    var SHOW_ABOVE = 140;
+    var STEP = 6;
+
+    var headUpdate = function () {
+      headTick = false;
+      var y = Math.max(0, window.pageYOffset);
+      var dy = y - lastY;
+
+      header.classList.toggle('is-scrolled', y > 8);
+
+      if (y <= SHOW_ABOVE) { header.classList.remove('is-up'); lastY = y; return; }
+      if (Math.abs(dy) < STEP) return;
+
+      var blocked = (links && links.classList.contains('open')) ||
+                    (navbar && navbar.classList.contains('is-mega')) ||
+                    header.contains(document.activeElement);
+
+      if (!blocked) header.classList.toggle('is-up', dy > 0);
+      lastY = y;
+    };
+
+    window.addEventListener('scroll', function () {
+      if (!headTick) { headTick = true; requestAnimationFrame(headUpdate); }
+    }, { passive: true });
+
+    headUpdate();
+  }
 
   // Aktiven Menüpunkt anhand des Dateinamens markieren
   var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   if (page === '') page = 'index.html';
-  document.querySelectorAll('#navLinks a[data-page]').forEach(function (a) {
+  document.querySelectorAll('#navLinks a[data-page], #megaPanel a[data-page]').forEach(function (a) {
     if (a.getAttribute('data-page') === page) a.setAttribute('aria-current', 'page');
   });
+  // Liegt die Seite unter Branchen, wird auch der Menüpunkt selbst markiert
+  if (megaToggle && megaPanel && megaPanel.querySelector('a[aria-current="page"]')) {
+    megaToggle.classList.add('is-active');
+  }
 
 
   /* ---- Google Street View: erst nach Klick laden (Datenschutz) ---- */
