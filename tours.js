@@ -68,6 +68,10 @@ const GALLERY = [
   { file:"images/devk-horbach-empfang.jpg", full:"images/full/devk-horbach-empfang.jpg", title:"DEVK Team Horbach, Empfang" },
   { file:"images/devk-horbach-buero-kaffeebar.jpg", full:"images/full/devk-horbach-buero-kaffeebar.jpg", title:"DEVK Team Horbach, Büro & Kaffeebar" },
   { file:"images/devk-horbach-dollhouse.jpg", full:"images/full/devk-horbach-dollhouse.jpg", title:"DEVK Team Horbach, Dollhouse-Ansicht" },
+  { file:"images/eppendorf-wohnraum-terrasse.jpg", title:"Dachgeschosswohnung Eppendorf, Wohnraum mit Zugang zur Terrasse" },
+  { file:"images/eppendorf-zimmer-dachschraege.jpg", title:"Dachgeschosswohnung Eppendorf, Zimmer mit Dachschräge" },
+  { file:"images/eppendorf-zimmer-dachfenster.jpg", title:"Dachgeschosswohnung Eppendorf, Zimmer mit Dachfenstern" },
+  { file:"images/eppendorf-zimmer-podest.jpg", title:"Dachgeschosswohnung Eppendorf, Podest mit Shoji-Schiebetür" },
 ];
 
 const grid = document.getElementById('grid');
