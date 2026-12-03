@@ -12,6 +12,11 @@
       allowNestedScroll: true  // scrollbare Bereiche (z. B. Mobile-Menü) scrollen weiter für sich
     });
     window.lenis = lenis;
+    /* Während des Preloaders scrollt nichts */
+    if (document.documentElement.classList.contains('has-intro')) {
+      lenis.stop();
+      setTimeout(function () { lenis.start(); }, 1000);
+    }
   }
 
   /* Element mittig in den Viewport scrollen: per Lenis, ohne Lenis nativ */
@@ -157,16 +162,35 @@
       else if (e.key === 'End') { setPos(100); e.preventDefault(); }
     });
   }
-  /* ---- Mobiler Anfrage-Balken: sichtbar zwischen Hero und CTA-Band ---- */
+  /* ---- Footer-Wordmark: fährt beim letzten Scrollen von unten hoch und bleibt angeschnitten stehen ---- */
+  var fmInner = document.querySelector('.footer-mark__inner');
+  var fmFooter = document.querySelector('.site-footer');
+  if (fmInner && fmFooter && !reduce) {
+    var fmTick = false;
+    var fmUpdate = function () {
+      fmTick = false;
+      var r = fmFooter.getBoundingClientRect();
+      var p = Math.min(1, Math.max(0, (window.innerHeight - r.top) / Math.max(1, r.height)));
+      var eased = 1 - Math.pow(1 - p, 2);
+      fmInner.style.setProperty('--reveal', ((1 - eased) * 100).toFixed(2) + '%');
+    };
+    window.addEventListener('scroll', function () { if (!fmTick) { fmTick = true; requestAnimationFrame(fmUpdate); } }, { passive: true });
+    window.addEventListener('resize', fmUpdate);
+    window.addEventListener('load', fmUpdate);
+    fmUpdate();
+  }
+
+  /* ---- Mobiler Anfrage-Balken: sichtbar zwischen Hero und CTA-Band, nicht im Footer ---- */
   var mobileCta = document.getElementById('mobileCta');
   if (mobileCta && 'IntersectionObserver' in window) {
     /* Footer reserviert Platz fuer den Balken, damit er die letzte Zeile nicht verdeckt */
     document.documentElement.classList.add('has-mobile-cta');
     var heroEl = document.querySelector('.hero');
     var ctaBand = document.querySelector('.cta-band');
-    var heroGone = false, ctaNear = false;
+    var footEl = document.querySelector('.site-footer');
+    var heroGone = false, ctaNear = false, footNear = false;
     var updateCta = function () {
-      var show = heroGone && !ctaNear;
+      var show = heroGone && !ctaNear && !footNear;
       mobileCta.classList.toggle('is-visible', show);
       mobileCta.setAttribute('aria-hidden', show ? 'false' : 'true');
     };
@@ -176,5 +200,9 @@
     if (ctaBand) new IntersectionObserver(function (en) {
       ctaNear = en[0].isIntersecting; updateCta();
     }, { rootMargin: '0px 0px 80px 0px' }).observe(ctaBand);
+    /* Im Footer weicht der Balken, damit der Schriftzug am Seitenende frei steht */
+    if (footEl) new IntersectionObserver(function (en) {
+      footNear = en[0].isIntersecting; updateCta();
+    }, { rootMargin: '0px 0px 80px 0px' }).observe(footEl);
   }
 })();
