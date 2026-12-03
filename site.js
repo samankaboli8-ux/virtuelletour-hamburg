@@ -160,6 +160,8 @@
   /* ---- Mobiler Anfrage-Balken: sichtbar zwischen Hero und CTA-Band ---- */
   var mobileCta = document.getElementById('mobileCta');
   if (mobileCta && 'IntersectionObserver' in window) {
+    /* Footer reserviert Platz fuer den Balken, damit er die letzte Zeile nicht verdeckt */
+    document.documentElement.classList.add('has-mobile-cta');
     var heroEl = document.querySelector('.hero');
     var ctaBand = document.querySelector('.cta-band');
     var heroGone = false, ctaNear = false;

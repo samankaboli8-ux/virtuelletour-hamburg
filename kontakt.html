@@ -86,6 +86,7 @@
 </script>
 </head>
 <body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
 <header class="site-header">
   <nav class="nav wrap" aria-label="Hauptnavigation">
@@ -118,7 +119,7 @@
   </nav>
 </header>
 
-<main>
+<main id="inhalt" tabindex="-1">
 
   <section class="page-head">
     <div class="wrap">
@@ -139,7 +140,7 @@
           <form name="anfrage" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/?anfrage=ok#kontakt">
             <input type="hidden" name="form-name" value="anfrage">
             <input type="hidden" name="subject" value="Neue Tour-Anfrage über virtuelletour-hamburg.de">
-            <p class="hp"><label>Bitte leer lassen: <input name="bot-field"></label></p>
+            <p class="hp" aria-hidden="true"><label>Bitte leer lassen: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
             <div class="field-row">
               <div class="field">
