@@ -7,3 +7,6 @@ node_modules/
 PRODUCT.md
 DESIGN.md
 .impeccable/
+
+# Belege der Design-Reviews (Screenshots, rund 80 MB) bleiben lokal, aus demselben Grund
+.taste-skill/
