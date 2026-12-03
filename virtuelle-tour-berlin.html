@@ -168,12 +168,24 @@
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Ab 430 €</span>
         </div>
       </div>
-      <div class="hero__visual" id="heroTour" data-m="t4sME6NCR3Y">
-        <div class="hero__frame" role="button" tabindex="0" aria-label="Virtuelle Tour einer Referenz aus Berlin starten">
-          <picture><source type="image/webp" srcset="images/tours/t4sME6NCR3Y-1280.webp"><img src="images/tours/t4sME6NCR3Y-1280.jpg" alt="Virtuelle 3D-Tour einer Location in Berlin" width="1280" height="720" fetchpriority="high" onerror="this.style.display='none'"></picture>
-          <span class="hero__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+      <div class="hero__media">
+        <div class="hero__visual" id="heroTour" data-m="t4sME6NCR3Y">
+          <div class="hero__frame" role="button" tabindex="0" aria-label="Virtuelle Tour WE ARE PADEL Berlin starten">
+            <picture><source type="image/webp" srcset="images/tours/t4sME6NCR3Y-1280.webp"><img src="images/tours/t4sME6NCR3Y-1280.jpg" alt="Virtuelle 3D-Tour der Padel-Anlage WE ARE PADEL in Berlin" width="1280" height="720" fetchpriority="high" onerror="this.style.display='none'"></picture>
+            <span class="hero__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+          </div>
+          <span class="hero__badge"><span class="dot"></span><span><span class="hero__badge-name">WE ARE PADEL Berlin</span> · Begehbar in 3D</span></span>
         </div>
-        <span class="hero__badge"><span class="dot"></span>Referenz aus Berlin · Begehbar in 3D</span>
+        <div class="hero-switch" role="group" aria-label="Beispiel-Tour auswählen" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+          <button type="button" class="hero-switch__btn" data-m="t4sME6NCR3Y" data-name="WE ARE PADEL Berlin" data-alt="Virtuelle 3D-Tour der Padel-Anlage WE ARE PADEL in Berlin" aria-pressed="true">
+            <picture><source type="image/webp" srcset="images/tours/t4sME6NCR3Y-640.webp"><img src="images/tours/t4sME6NCR3Y-960.jpg" alt="" width="160" height="90" loading="lazy" onerror="this.style.visibility='hidden'"></picture>
+            <span>WE ARE PADEL</span>
+          </button>
+          <button type="button" class="hero-switch__btn" data-m="ot6rttoEU96" data-name="Flipperhalle Berlin" data-alt="Virtuelle 3D-Tour der Flipperhalle in Berlin" aria-pressed="false">
+            <picture><source type="image/webp" srcset="images/tours/ot6rttoEU96-640.webp"><img src="images/tours/ot6rttoEU96-960.jpg" alt="" width="160" height="90" loading="lazy" onerror="this.style.visibility='hidden'"></picture>
+            <span>Flipperhalle</span>
+          </button>
+        </div>
       </div>
     </div>
     <div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path fill="#FFFFFF" d="M0,40 C360,0 1080,80 1440,30 L1440,60 L0,60 Z"></path></svg></div>
@@ -435,11 +447,14 @@
 <script src="lenis.min.js?v=1"></script>
 <script src="site.js?v=14"></script>
 <script>
-/* Hero-Tour inline starten */
+/* Hero-Tour inline starten + zwischen den passenden Touren umschalten */
 (function(){
   var hero = document.getElementById('heroTour');
   if(!hero) return;
   var frame = hero.querySelector('.hero__frame');
+  var img = frame.querySelector('img');
+  var badge = hero.querySelector('.hero__badge-name');
+  function src(){ return 'https://my.matterport.com/show/?m=' + hero.dataset.m + '&play=1'; }
   function openHero(){
     if(hero.classList.contains('is-open')) return;
     hero.classList.add('is-open');
@@ -447,8 +462,8 @@
     spin.className = 'spinner';
     frame.appendChild(spin);
     var iframe = document.createElement('iframe');
-    iframe.src = 'https://my.matterport.com/show/?m=' + hero.dataset.m + '&play=1';
-    iframe.title = 'Virtuelle Tour';
+    iframe.src = src();
+    iframe.title = 'Virtuelle Tour: ' + badge.textContent;
     iframe.allow = 'autoplay; fullscreen; web-share; xr-spatial-tracking;';
     iframe.allowFullscreen = true;
     iframe.addEventListener('load', function(){ spin.remove(); });
@@ -457,6 +472,27 @@
   frame.addEventListener('click', openHero);
   frame.addEventListener('keydown', function(e){
     if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openHero(); }
+  });
+
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.hero-switch__btn'));
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(btn.getAttribute('aria-pressed') === 'true') return;
+      btns.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      hero.dataset.m = btn.dataset.m;
+      badge.textContent = btn.dataset.name;
+      frame.setAttribute('aria-label', 'Virtuelle Tour ' + btn.dataset.name + ' starten');
+      img.style.display = '';
+      var pic = img.closest('picture'), webp = pic && pic.querySelector('source');
+      if (webp) webp.srcset = 'images/tours/' + btn.dataset.m + '-1280.webp';
+      img.src = 'images/tours/' + btn.dataset.m + '-1280.jpg';
+      img.alt = btn.dataset.alt;
+      var iframe = frame.querySelector('iframe');
+      if(iframe){
+        iframe.src = src();
+        iframe.title = 'Virtuelle Tour: ' + btn.dataset.name;
+      }
+    });
   });
 })();
 
